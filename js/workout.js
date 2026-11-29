@@ -299,6 +299,12 @@ const Workout = (() => {
       if (customEx?.thumb)   { wrap.innerHTML = `<img class="wk-video-frame" src="${customEx.thumb}" alt="${escHtml(exerciseName)}" loading="lazy">`; return; }
     }
 
+    // A pinned, hand-verified video wins over the community file, the GIF and any
+    // live search. Checked on the row's own name, before the canonical-DB-name
+    // swap below can rename it out of the pin map.
+    const pinned = API.getPinnedVideoId(exerciseName);
+    if (pinned) { if (!wrap.isConnected) return; wrap.innerHTML = _ytWrap(pinned, exerciseName); return; }
+
     // Resolve canonical DB name from exId so community/YouTube lookup matches the right exercise
     let lookupName = exerciseName;
     if (exId && !String(exId).startsWith('custom_')) {

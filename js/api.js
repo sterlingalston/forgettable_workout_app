@@ -364,6 +364,27 @@ const API = (() => {
     'plank elbows to hands':                              'BVL9DQViado', // HOOK'D FITNESS — Alternating Up Down Planks
     'side lying lift':                                    'wnPETxNuXsM', // Mobility Doc — Side Leg Lifts done right
     'weighted reverse crunch':                            '7gbNdBy6iFk', // Tom Fysh — Weighted reverse crunch
+    // Tara's Class — home days (frame-verified, all <= 45 s, Nov 2026)
+    'band pull apart':                                    'h3HOvBTvt8g', // Solid Rock Personal Training — Mini band pull apart [visually checked: loop band held at chest, pulled apart]
+    'dumbbell halo':                                      'cgtPOYIvlos', // Jenna Tomsko — Dumbbell Halo [visually checked: standing, dumbbell circled around the head]
+    'weighted russian twist':                             'pzMWYoeSCzw', // Jenny Larsen — Russian twists with dumbbell [visually checked: seated twist, dumbbell in both hands]
+    // Pilates — Standing & Kneeling day (frame-verified, all <= 45 s, Nov 2026)
+    'pilates standing roll-down':                         'ndqVvYPTyr8', // Fitness racing & Pilates — Fitness Pilates roll down [visually checked: stands tall, folds to the floor, rolls back up]
+    'demi plie to releve':                                '4nWK3xttaHc', // Trifocus Fitness Academy — Pilates Barre Releve Plie [visually checked: plie then heels lifted; use a chair or wall for the barre]
+    'wall sit with ball squeeze':                         'mm87AHBg69g', // Preston Sports Clinic — Wall Sit with Adductor squeeze [visually checked: wall sit, ball squeezed between the knees]
+    'kneeling side kick series':                          '05bg1cUHqV8', // FitLara Barre & Pilates — Kneeling Side Kick [visually checked: kneeling on one hand and knee, top leg kicking]
+    'mermaid side stretch':                               'FmOwkXet6Qc', // 3v — Mermaid with Ball [visually checked: seated mermaid side bend over the ball]
+    // Last two unpinned rows in Tara's Interval Training (frame-verified, Nov 2026)
+    'mountain climber':                                   'FXLy2U3S17M', // Fit Family Physical Therapy — Mountain climbers [visually checked: push-up position, knees driving in]
+    'banded lunge':                                       'IUGYDf1mWuk', // freeweight forge — Resistance Band Front Lunge [visually checked: band under the front foot, full lunge]
+    // Legacy aliases — the composite names that routines saved before the split
+    // still carry. Pinned so an old saved routine shows a checked video instead of
+    // whatever a live search returns. Safe to delete once no routine uses them.
+    'banded side squat press + chest fly':                'GUvkuwjz_mI', // -> now Banded Side Squat Press + Banded Chest Fly
+    'prone series (tricep push-up, leg lift, pulses)':    'kVxVqkJRK_w', // -> now Prone Tricep Push-Up / Prone Leg Lift / Tricep Push-Up Pulse
+    'side squat chest press (d&b)':                       'AQ-Q0KuyVBc', // -> now Side Squat (D&B) + Standing Dumbbell Chest Press
+    'kb on-toes press with both arms':                    'n8CDhxxc-hU', // -> now KB Two-Hand Press + Standing Heel Raise (On Toes)
+    'squat tray press':                                   '5iYHZ61Fjo4', // -> now Air Squat + Tray Press (Palms-Up)
   };
 
   async function resolveChannelId(ch, ytKey) {
@@ -434,6 +455,15 @@ const API = (() => {
       map[item.id] = parseDurationSeconds(item.contentDetails.duration);
     }
     return map;
+  }
+
+  // Is this exercise name pinned? Returns the video id, or null for a deliberate
+  // "no video, keep the GIF" pin, or undefined when the name is not pinned at all.
+  // Callers use this to make a pin win over the community file and over the
+  // canonical-DB-name swap, so a live search can never replace a verified video.
+  function getPinnedVideoId(exerciseName) {
+    const key = String(exerciseName || '').toLowerCase();
+    return key in HARDCODED_VIDEOS ? HARDCODED_VIDEOS[key] : undefined;
   }
 
   async function getYouTubeVideoId(exerciseName) {
@@ -575,6 +605,7 @@ const API = (() => {
     loadAll,
     getImageUrl,
     getYouTubeVideoId,
+    getPinnedVideoId,
     getFitnessProgramerGif,
     getCommunityMeta,
     slugify: _slugify,
