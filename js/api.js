@@ -310,8 +310,8 @@ const API = (() => {
     'ab mat sit-up':                                      '_HDZODOx7Zw', // CrossFit — The AbMat Sit-up
     'stationary lunge pulse with ankle weights':          'VilorR6n0fE', // Brittany Kohnke — Stationary Lunge Pulse [visually checked: demo is unweighted; ankle weights are the program’s added load]
     'prone tricep push-up (knee down)':                   'kVxVqkJRK_w', // Gina Love — Tricep Push Up On Knees [visually checked]
-    'prone leg lift (push-up hold)':                      'Akf3IP0H9fA', // DAREBEE — Elbow Plank Leg Raises [visually checked: straight leg lifts from a prone hold; the class holds the tricep push-up position instead]
-    'tricep push-up pulse':                               '2iX_ADskqG8', // Casper Hessellund — Pulse push up [visually checked: pulses held at the bottom; the class uses a close tricep hand position]
+    'prone leg lift (push-up hold)':                      'v52QW881Zug', // Your Daily Physio — High Plank Leg Raises [visually checked: on the hands in push-up position, one straight leg lifting — the class's position exactly]
+    'tricep push-up pulse':                               'u8YNMm3T_IU', // Chris Gregory — Diamond Push Up Pulses [visually checked: close tricep hand position, pulsing at the bottom]
     // Tara's Class — Class Circuit 2 (title/embed-verified, all <= 45 s, Nov 2026)
     'air squat (buy-in, break 90 degrees)':               'i8oGQ03wqZc', // CrossFit — Air Squat
     'lateral squat moving shoulder press (d&b)':          'GUvkuwjz_mI', // Ashley Clemens — Lateral Squat to Overhead Press
